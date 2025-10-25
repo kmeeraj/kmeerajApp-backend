@@ -18,9 +18,16 @@ app = FastAPI(title="KMeeraj Data Science API", version="1.0.0")
 # CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001"],  # React dev server
+    allow_origins=[
+        "http://localhost:3000",  # React dev server
+        "http://localhost:3001",  # Alternative React dev server
+        "https://*.amplifyapp.com",  # AWS Amplify domains
+        "https://*.amplifyapp.com/*",  # AWS Amplify domains with paths
+        "https://main.d*.amplifyapp.com",  # AWS Amplify main branch domains
+        "https://main.d*.amplifyapp.com/*",  # AWS Amplify main branch domains with paths
+    ],
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 

@@ -1,0 +1,40 @@
+version: 1
+backend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Setting up Python environment..."
+        - python --version
+        - pip --version
+        - echo "Installing Python dependencies..."
+        - pip install -r requirements.txt
+    build:
+      commands:
+        - echo "Building FastAPI application..."
+        - echo "Backend build completed successfully"
+  artifacts:
+    baseDirectory: .
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - ~/.cache/pip/**/*
+      - ~/.local/lib/python*/site-packages/**/*
+
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Installing frontend dependencies..."
+        - npm ci
+    build:
+      commands:
+        - echo "Building frontend application..."
+        - npm run build
+  artifacts:
+    baseDirectory: build
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
