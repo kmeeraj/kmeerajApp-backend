@@ -25,6 +25,10 @@ app.add_middleware(
         "https://*.amplifyapp.com/*",  # AWS Amplify domains with paths
         "https://main.d*.amplifyapp.com",  # AWS Amplify main branch domains
         "https://main.d*.amplifyapp.com/*",  # AWS Amplify main branch domains with paths
+        "https://*.railway.app",  # Railway domains
+        "https://*.railway.app/*",  # Railway domains with paths
+        "https://*.up.railway.app",  # Railway production domains
+        "https://*.up.railway.app/*",  # Railway production domains with paths
     ],
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],

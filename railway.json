@@ -1,0 +1,12 @@
+# Railway configuration
+# Railway will automatically detect this is a Python application
+# and install dependencies from requirements.txt
+
+# The startup command is defined in Procfile
+# Railway will use: uvicorn main:app --host 0.0.0.0 --port $PORT
+
+# Environment variables that Railway will set:
+# - PORT: The port Railway assigns to your app
+# - RAILWAY_ENVIRONMENT: The environment (production, preview, etc.)
+
+# CORS is already configured in main.py to allow Railway domains
